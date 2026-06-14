@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pintura - Dashboard de Perfis e Pagamentos</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/profiles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header>
+        <h1>Pintura Dashboard</h1>
+        <div id="header-profile-info"></div>
+    </header>
+
+    <main>
+        <section id="profiles-view">
+            <h2>Selecione um Perfil</h2>
+            <div id="profiles-list"></div>
+            
+            <h3>Criar Novo Perfil</h3>
+            <form id="create-profile-form">
+                <input type="text" id="new-profile-name" placeholder="Nome do Perfil" maxlength="50" required>
+                <button type="submit">Adicionar Perfil</button>
+            </form>
+            <div id="profile-error-message" class="error-msg"></div>
+        </section>
+
+        <section id="dashboard-view" style="display: none;">
+            <div class="view-header">
+                <h2>Painel de Pagamentos</h2>
+                <button id="nav-to-history">Ver Histórico de Funcionário</button>
+                <button id="nav-to-profiles">Trocar de Perfil</button>
+            </div>
+            
+            <button id="show-add-record-modal">Adicionar Novo Registro</button>
+
+            <form id="record-form" style="display: none;">
+                <h3 id="record-form-title">Novo Registro</h3>
+                <input type="hidden" id="record-id">
+                
+                <label>Estabelecimento: <input type="text" id="record-establishment" required></label>
+                <label>Cidade e Estado: <input type="text" id="record-city" required></label>
+                <label>Valor Recebido: <input type="number" id="record-received" step="0.01" required></label>
+                <label>Trabalhador: <input type="text" id="record-worker" required></label>
+                <label>Valor Repassado: <input type="number" id="record-transferred" step="0.01" required></label>
+                <label>Data Pagamento: <input type="date" id="record-date" required></label>
+                
+                <button type="submit" id="save-record-btn">Salvar</button>
+                <button type="button" id="cancel-record-btn">Cancelar</button>
+            </form>
+
+            <table id="payments-table">
+                <thead>
+                    <tr>
+                        <th>Estabelecimento</th>
+                        <th>Cidade e Estado</th>
+                        <th>Recebido (R$)</th>
+                        <th>Trabalhador</th>
+                        <th>Repassado (R$)</th>
+                        <th>Data</th>
+                        <th>Criador</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="payments-tbody">
+                </tbody>
+            </table>
+            <div id="dashboard-empty-msg" class="empty-msg"></div>
+        </section>
+
+        <section id="history-view" style="display: none;">
+            <div class="view-header">
+                <h2>Histórico do Funcionário</h2>
+                <button id="back-to-dashboard">Voltar ao Painel</button>
+            </div>
+
+            <div class="filters">
+                <label>Funcionário: 
+                    <select id="history-employee-select">
+                        <option value="">Selecione...</option>
+                    </select>
+                </label>
+                <label>Data Início: <input type="date" id="history-start-date"></label>
+                <label>Data Fim: <input type="date" id="history-end-date"></label>
+                <button id="apply-filters-btn">Filtrar</button>
+            </div>
+
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>Estabelecimento</th>
+                        <th>Cidade e Estado</th>
+                        <th>Recebido (R$)</th>
+                        <th>Trabalhador</th>
+                        <th>Repassado (R$)</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody id="history-tbody">
+                </tbody>
+            </table>
+            <div id="history-empty-msg" class="empty-msg"></div>
+        </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
