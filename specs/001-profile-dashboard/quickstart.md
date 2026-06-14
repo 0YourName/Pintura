@@ -1,7 +1,7 @@
 # Quickstart: Login Profiles & Payment Dashboard
 
 1. **Open the Application:**
-   Open src/index.html in any modern web browser.
+   Open index.html in any modern web browser.
 
 2. **First Run:**
    - On the first load, you will see the Profile Selection screen with a single default profile named Marcos.
